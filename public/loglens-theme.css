@@ -1,0 +1,394 @@
+﻿/* THREATVIEW — LOGLENS EMERALD THEME */
+/* Additive theme only. Existing application logic remains untouched. */
+
+:root {
+  --bg: #050b08;
+  --sidebar: #07110c;
+  --surface: #0b1710;
+  --surface-2: #102117;
+  --surface-3: #172d1e;
+  --border: #1d3b28;
+  --text: #e2f3e7;
+  --muted: #829b89;
+  --green: #35e68b;
+  --green-dark: #123b25;
+  --red: #ff6474;
+  --yellow: #eac46b;
+  --blue: #70b8ff;
+  --radius: 10px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-icon {
+  background: #102c1b;
+  border: 1px solid #245b37;
+  color: var(--green);
+}
+
+.brand strong {
+  color: #e8fff0;
+}
+
+.brand small,
+.nav-label {
+  color: var(--muted);
+}
+
+.nav-item {
+  color: #9bb3a2;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  transition: none;
+}
+
+.nav-item:hover {
+  color: var(--green);
+  background: #102419;
+}
+
+.nav-item.active {
+  color: var(--green);
+  background: #102c1b;
+  border-color: #245b37;
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+.topbar {
+  background: rgba(5, 11, 8, .96);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-title,
+h1 {
+  color: #e6f8eb;
+}
+
+.page-subtitle,
+.page-intro p {
+  color: var(--muted);
+}
+
+.eyebrow {
+  color: var(--green);
+  letter-spacing: 1.5px;
+}
+
+.metrics-grid,
+.stats-grid,
+.metric-grid {
+  gap: 14px;
+}
+
+.metric-card,
+.stat-card,
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.metric-card::after,
+.stat-card::after {
+  background: var(--green);
+  opacity: .65;
+}
+
+.metric-label,
+.stat-label {
+  color: var(--muted);
+}
+
+.metric-value,
+.stat-value {
+  color: #e8fff0;
+}
+
+.metric-change {
+  color: var(--green);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.panel-heading {
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-heading h2,
+.panel-title {
+  color: #e3f5e8;
+}
+
+.panel-heading p {
+  color: var(--muted);
+}
+
+.table-wrap {
+  border-color: var(--border);
+}
+
+.command-table {
+  color: var(--text);
+}
+
+.command-table th {
+  color: #8eaa98;
+  background: #0e1d13;
+  border-bottom: 1px solid var(--border);
+}
+
+.command-table td {
+  border-bottom: 1px solid #172d1e;
+}
+
+.command-table tr:hover td {
+  background: #102117;
+}
+
+.badge,
+.status,
+.severity,
+.tag {
+  border-radius: 5px;
+}
+
+.health-row {
+  border-bottom-color: var(--border);
+}
+
+.health-row strong {
+  color: #dff3e5;
+}
+
+.health-row small {
+  color: var(--muted);
+}
+
+.health-footer {
+  border-top-color: var(--border);
+}
+
+.form-group label {
+  color: #b5cdbd;
+}
+
+input,
+select,
+textarea {
+  color: var(--text);
+  background: #08130c;
+  border: 1px solid #25452f;
+  border-radius: 7px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #617968;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(53, 230, 139, .12);
+}
+
+button:not(.nav-item) {
+  border-radius: 7px;
+}
+
+button[type="submit"],
+button.primary,
+.btn-primary {
+  background: #176b3b;
+  border: 1px solid #25894f;
+  color: #edfff2;
+}
+
+button[type="submit"]:hover,
+button.primary:hover,
+.btn-primary:hover {
+  background: #1d8048;
+}
+
+.result-card,
+.investigation-card,
+.source-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.result-header {
+  border-bottom-color: var(--border);
+}
+
+.result-header h3,
+.result-section h4 {
+  color: #dff5e5;
+}
+
+.result-section {
+  border-bottom-color: var(--border);
+}
+
+.result-item {
+  background: #0e1d13;
+  border: 1px solid #1c3825;
+  border-radius: 7px;
+}
+
+.result-item small {
+  color: var(--muted);
+}
+
+.result-item strong {
+  color: #e3f7e9;
+}
+
+.source-card strong {
+  color: #e3f7e9;
+}
+
+.source-card small {
+  color: var(--muted);
+}
+
+.empty,
+.empty-state {
+  color: var(--muted);
+}
+
+.toast,
+.notification {
+  background: #102117;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.modal-content,
+.dialog-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* Keep analyst report content readable and independent. */
+.tv-analyst-report {
+  color: var(--text);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-color: #285638 #07110c;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #07110c;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #285638;
+  border-radius: 8px;
+}
+
+/* ===== LOGLENS STYLE METRIC CARDS ===== */
+
+.stats-grid .stat-card,
+.metrics-grid .metric-card,
+.metric-grid .metric {
+  background: #09140d !important;
+  border: 1px solid #1d482d !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  padding: 20px !important;
+  transition: none !important;
+}
+
+.stats-grid .stat-card::after,
+.metrics-grid .metric-card::after {
+  background: #35e68b !important;
+  opacity: .8 !important;
+  height: 2px !important;
+}
+
+.stats-grid .stat-card:hover,
+.metrics-grid .metric-card:hover {
+  border-color: #35a866 !important;
+  background: #0c1b11 !important;
+  transform: none !important;
+}
+
+.stat-top {
+  color: #91aa98 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .6px !important;
+  text-transform: uppercase !important;
+}
+
+.stat-top svg {
+  color: #35e68b !important;
+  width: 17px !important;
+  height: 17px !important;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 15px !important;
+  color: #e5ffeb !important;
+  font-size: 29px !important;
+  font-weight: 700 !important;
+}
+
+.stat-card small {
+  display: block;
+  margin-top: 6px !important;
+  color: #789481 !important;
+  font-size: 11px !important;
+}
+
+/* Responsive card layout */
+@media (max-width: 900px) {
+  .stats-grid,
+  .metrics-grid,
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid,
+  .metrics-grid,
+  .metric-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+

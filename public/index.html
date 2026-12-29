@@ -1,0 +1,445 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d16">
+  <title>ThreatView Prime | Security Operations</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="loglens-theme.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i data-lucide="shield-check"></i></div>
+      <div>
+        <strong>THREATVIEW</strong>
+        <small>PRIME INTELLIGENCE</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><i data-lucide="layout-dashboard"></i> Command Center</button>
+      <button class="nav-item" data-page="intelligence"><i data-lucide="radar"></i> Threat Intelligence</button>
+      <button class="nav-item" data-page="investigation"><i data-lucide="search"></i> IOC Investigation</button>
+      <button class="nav-item" data-page="analytics"><i data-lucide="chart-no-axes-combined"></i> Attack Analytics</button>
+      <button class="nav-item" data-page="incidents"><i data-lucide="clipboard-list"></i> Incident Management</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="system-status"><span class="pulse"></span> SYSTEM OPERATIONAL</div>
+      <small>THREATVIEW PRIME · v1.0</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">SECURITY OPERATIONS CENTER</span>
+        <h2 id="page-title">Command Center</h2>
+      </div>
+      <div class="top-right">
+        <span class="live"><span class="pulse"></span> LIVE SYSTEM</span>
+        <div class="avatar">TV</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+
+      <div class="welcome">
+        <div>
+          <span class="eyebrow">THREAT LANDSCAPE OVERVIEW</span>
+          <h1>Security at a glance.</h1>
+          <p>Monitor your threat environment and investigate suspicious indicators.</p>
+        </div>
+        <div class="dashboard-date">
+          <span class="date" id="current-date"></span>
+          <span class="refresh-label"><span class="pulse"></span> Data from your system</span>
+        </div>
+      </div>
+
+      <!-- DASHBOARD STATISTICS: 8 CARDS -->
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total Incidents</span>
+            <i data-lucide="shield-alert"></i>
+          </div>
+          <strong id="total-incidents">0</strong>
+          <small>Tracked security incidents</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Open Incidents</span>
+            <i data-lucide="alert-circle"></i>
+          </div>
+          <strong id="open-incidents">0</strong>
+          <small>Require investigation</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Investigations</span>
+            <i data-lucide="scan-search"></i>
+          </div>
+          <strong id="total-investigations">0</strong>
+          <small>IOC lookups recorded</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Data Sources</span>
+            <i data-lucide="database"></i>
+          </div>
+          <strong id="source-count">0</strong>
+          <small>Configured intelligence sources</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Critical Incidents</span>
+            <i data-lucide="shield-alert"></i>
+          </div>
+          <strong id="critical-incidents">0</strong>
+          <small>Critical-priority security incidents</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Resolved Incidents</span>
+            <i data-lucide="shield-check"></i>
+          </div>
+          <strong id="resolved-incidents">0</strong>
+          <small>Successfully resolved incidents</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total Threats</span>
+            <i data-lucide="activity"></i>
+          </div>
+          <strong id="total-threats">0</strong>
+          <small>Recorded threat intelligence lookups</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total IOCs</span>
+            <i data-lucide="scan"></i>
+          </div>
+          <strong id="total-iocs">0</strong>
+          <small>Indicators of compromise analyzed</small>
+        </article>
+
+      </div>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Incident Overview</h3>
+              <p>Severity distribution across recorded incidents</p>
+            </div>
+            <span class="tag">DATABASE</span>
+          </div>
+          <div class="dashboard-chart-wrap">
+            <canvas id="incident-chart"></canvas>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Intelligence Sources</h3>
+              <p>External integrations</p>
+            </div>
+            <span class="tag">PROVIDERS</span>
+          </div>
+          <div id="source-list" class="source-list">
+            <p class="muted">Loading sources...</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="command-grid">
+        <article class="panel command-activity-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Recent Threat Activity</h3>
+              <p>Latest recorded IOC investigations</p>
+            </div>
+            <button class="text-button" data-go="investigation">Investigate →</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="command-table">
+              <thead>
+                <tr>
+                  <th>INDICATOR</th>
+                  <th>TYPE</th>
+                  <th>SOURCE</th>
+                  <th>DATE</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-activity">
+                <tr>
+                  <td colspan="4" class="empty">Loading threat activity...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel command-health-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>System Health</h3>
+              <p>Application connectivity status</p>
+            </div>
+            <span class="tag">STATUS</span>
+          </div>
+
+          <div id="dashboard-health" class="health-list">
+            <div class="health-row">
+              <span class="health-indicator"></span>
+              <div>
+                <strong>Backend API</strong>
+                <small>Checking connection...</small>
+              </div>
+              <span class="health-state pending">Checking</span>
+            </div>
+
+            <div class="health-row">
+              <span class="health-indicator"></span>
+              <div>
+                <strong>Intelligence Providers</strong>
+                <small>Checking configuration...</small>
+              </div>
+              <span class="health-state pending">Checking</span>
+            </div>
+
+            <div class="health-row">
+              <span class="health-indicator"></span>
+              <div>
+                <strong>Incident Database</strong>
+                <small>Local application data</small>
+              </div>
+              <span class="health-state pending">Checking</span>
+            </div>
+          </div>
+
+          <div class="health-footer">
+            <span>Application status</span>
+            <strong id="overall-health">Checking</strong>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Recent Incidents</h3>
+            <p>Latest security activity</p>
+          </div>
+          <button class="text-button" data-go="incidents">View all →</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>INCIDENT</th>
+                <th>DESCRIPTION</th>
+                <th>SEVERITY</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="recent-incidents">
+              <tr>
+                <td colspan="4" class="empty">No incidents recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- THREAT INTELLIGENCE -->
+    <section id="intelligence" class="page">
+      <div class="page-intro">
+        <span class="eyebrow">EXTERNAL DATA FEEDS</span>
+        <h1>Threat Intelligence</h1>
+        <p>Monitor connected threat intelligence providers.</p>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>Connected Sources</span>
+          <strong id="connected-sources">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Available Providers</span>
+          <strong>2</strong>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Intelligence Providers</h3>
+            <p>API integration status</p>
+          </div>
+        </div>
+        <div id="intelligence-sources" class="provider-grid"></div>
+      </article>
+
+      <article class="panel">
+        <h3>About Intelligence Feeds</h3>
+        <p class="muted">AlienVault OTX provides community threat intelligence. PhishTank provides phishing URL verification. Only verified provider responses should be treated as live intelligence.</p>
+      </article>
+    </section>
+
+    <!-- IOC INVESTIGATION -->
+    <section id="investigation" class="page">
+      <div class="page-intro">
+        <span class="eyebrow">INDICATOR ANALYSIS</span>
+        <h1>IOC Investigation</h1>
+        <p>Investigate IP addresses, domains, URLs and file hashes.</p>
+      </div>
+
+      <article class="panel investigation-panel">
+        <h3>Indicator of Compromise</h3>
+        <p class="muted">Enter an indicator to query the configured intelligence provider.</p>
+
+        <form id="ioc-form">
+          <label for="ioc-input">INDICATOR VALUE</label>
+          <div class="search-box">
+            <input id="ioc-input" placeholder="e.g. 8.8.8.8 or example.com" required>
+            <button type="submit" id="investigate-btn">
+              <i data-lucide="search"></i> Investigate
+            </button>
+          </div>
+        </form>
+
+        <div id="ioc-result" class="result-box">
+          <i data-lucide="scan-search"></i>
+          <p>Investigation results will appear here.</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Recent Investigations</h3>
+        <div id="investigation-history" class="table-wrap"></div>
+      </article>
+    </section>
+
+    <!-- ATTACK ANALYTICS -->
+    <section id="analytics" class="page">
+      <div class="page-intro">
+        <span class="eyebrow">SECURITY METRICS</span>
+        <h1>Attack Analytics</h1>
+        <p>Visual overview of recorded security incidents.</p>
+      </div>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Incident Severity Distribution</h3>
+            <p>Based on your recorded incident data</p>
+          </div>
+        </div>
+        <div class="analytics-chart">
+          <canvas id="analytics-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Severity Summary</h3>
+        <div id="severity-summary" class="severity-grid"></div>
+      </article>
+    </section>
+
+    <!-- INCIDENT MANAGEMENT -->
+    <section id="incidents" class="page">
+      <div class="page-intro">
+        <span class="eyebrow">RESPONSE & REMEDIATION</span>
+        <h1>Incident Management</h1>
+        <p>Record, track and update security incidents.</p>
+      </div>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Create Incident</h3>
+            <p>Log a security event for investigation.</p>
+          </div>
+        </div>
+
+        <form id="incident-form" class="incident-form">
+          <div>
+            <label for="incident-title">INCIDENT TITLE</label>
+            <input id="incident-title" placeholder="Suspicious login activity" required>
+          </div>
+
+          <div>
+            <label for="incident-severity">SEVERITY</label>
+            <select id="incident-severity">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Critical</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="incident-description">DESCRIPTION</label>
+            <textarea id="incident-description" placeholder="Describe the security event..." required></textarea>
+          </div>
+
+          <button type="submit">Create Incident</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h3>Incident Register</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>TITLE</th>
+                <th>SEVERITY</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="incident-table">
+              <tr>
+                <td colspan="5" class="empty">Loading incidents...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      THREATVIEW PRIME
+      <span>SECURITY OPERATIONS PLATFORM</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="matrix-rain.js" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
